@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>墨香成語 - 趣味成語填空挑戰</title>
+    <meta name="description" content="挑戰你的成語造詣！墨香成語是一個精美且有趣的成語填空遊戲，內含 100 個常用成語，讓你邊玩邊學。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <main class="game-container" id="game-app">
+        <header class="game-header">
+            <h1 class="game-title">墨香成語</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">已達成:</span>
+                    <span id="score" class="stat-value">0</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="game-board">
+            <div id="idiom-display" class="idiom-grid">
+                <!-- 成語字元會在這裡動態生成 -->
+            </div>
+            
+            <div class="input-section">
+                <div class="input-area">
+                    <input type="text" id="user-input" maxlength="1" autocomplete="off">
+                    <button id="submit-btn" class="primary-btn">確認</button>
+                </div>
+                <p class="input-tip">請在上方方塊填入正確文字</p>
+            </div>
+            
+            <div id="feedback" class="feedback-msg"></div>
+        </section>
+
+        <footer class="game-footer">
+            <p id="meaning-hint" class="hint-text"></p>
+            <button id="next-btn" class="secondary-btn hidden">下一題</button>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

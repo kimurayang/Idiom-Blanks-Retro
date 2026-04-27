@@ -1,0 +1,234 @@
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #d4af37; /* Gold */
+    --bg-color: #f4f1ea; /* Parchment like */
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --text-color: #333;
+    --success-color: #27ae60;
+    --error-color: #c0392b;
+    --font-main: 'Noto Sans TC', sans-serif;
+    --font-title: 'Ma Shan Zheng', cursive;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-image: url('https://www.transparenttextures.com/patterns/pinstriped-suit.png');
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.05) 100%);
+    pointer-events: none;
+}
+
+.game-container {
+    width: 90%;
+    max-width: 500px;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+    z-index: 1;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.game-header {
+    margin-bottom: 2rem;
+}
+
+.game-title {
+    font-family: var(--font-title);
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    letter-spacing: 4px;
+}
+
+.stats {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.stat-value {
+    font-weight: 700;
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    margin-left: 5px;
+}
+
+.game-board {
+    margin-bottom: 2rem;
+}
+
+.idiom-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 2rem;
+}
+
+.char-box {
+    aspect-ratio: 1;
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    font-family: var(--font-title);
+    color: var(--primary-color);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: var(--transition);
+}
+
+.char-box.blank {
+    background: #fff9e6;
+    border-color: var(--accent-color);
+    color: transparent;
+    position: relative;
+}
+
+.char-box.blank::after {
+    content: '?';
+    color: rgba(212, 175, 55, 0.3);
+    position: absolute;
+}
+
+.char-box.correct {
+    background: var(--success-color);
+    color: white;
+    border-color: var(--success-color);
+    transform: scale(1.05);
+}
+
+.input-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.input-tip {
+    font-size: 0.8rem;
+    color: #999;
+    letter-spacing: 1px;
+}
+
+input[type="text"] {
+    width: 80px;
+    height: 50px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1.5rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+input[type="text"]:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+.primary-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0 25px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.primary-btn:hover {
+    background: #34495e;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: var(--transition);
+}
+
+.secondary-btn:hover {
+    filter: brightness(1.1);
+}
+
+.hidden {
+    display: none;
+}
+
+.feedback-msg {
+    margin-top: 1rem;
+    height: 1.5rem;
+    font-weight: 500;
+}
+
+.success-text { color: var(--success-color); }
+.error-text { color: var(--error-color); }
+
+.hint-text {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+    min-height: 3.2rem;
+    font-style: italic;
+}
+
+/* Animations */
+.shake {
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+@media (max-width: 400px) {
+    .char-box { font-size: 2rem; }
+    .game-title { font-size: 2.5rem; }
+}
